@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    // The same as the game, whose files are checked along with ours.
+    "strictPropertyInitialization": false,
+    "useDefineForClassFields": false,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["node"],
+    "paths": {
+      "resources/*": ["./openfront/resources/*"],
+      "@openfront/engine/*": ["./openfront/packages/engine/src/*"],
+      "@openfront/engine-api/*": ["./openfront/packages/engine-api/src/*"],
+      "@openfront/engine-lib/*": ["./openfront/packages/engine-lib/src/*"],
+      "@openfront/shared/*": ["./openfront/packages/shared/src/*"],
+      "@openfront/zbin": ["./openfront/packages/zbin/src/index.ts"],
+      "@openfront/zbin/*": ["./openfront/packages/zbin/src/*"],
+      // The game's files have no node_modules of their own here.
+      "zod": ["./node_modules/zod"]
+    }
+  },
+  "include": ["src", "tests"]
+}

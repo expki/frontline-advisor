@@ -1,0 +1,27 @@
+{
+  "name": "frontline-advisor",
+  "version": "1.1.1",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:dev": "node build.mjs --dev",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint:addon": "web-ext lint --source-dir dist/firefox",
+    "format": "oxfmt src tests build.mjs vitest.config.ts README.md",
+    "update-game": "git submodule update --init --remote --depth 1 openfront && npm run check",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.1",
+    "jsdom": "^29.1.1",
+    "oxfmt": "^0.73.0",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.11",
+    "web-ext": "^10.10.0",
+    "zod": "^4.6.7"
+  }
+}

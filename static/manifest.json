@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Frontline Advisor for OpenFront (unofficial)",
+  "short_name": "Frontline Advisor",
+  "version": "1.1.1",
+  "description": "Shows when, whom and how hard to attack, what to keep home, and how many interceptors can stop your nuke. Unofficial fan-made add-on. © OpenFront and Contributors.",
+  "icons": { "48": "icon.svg", "96": "icon.svg" },
+  "content_scripts": [
+    {
+      "matches": ["*://openfront.io/*", "*://*.openfront.io/*"],
+      "js": ["advisor.js"],
+      "world": "MAIN",
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{6f0d2c1e-8a57-4f0b-9c3d-52e1b7a4d960}",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}
